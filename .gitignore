@@ -1,0 +1,7 @@
+.DS_Store
+*.jks
+*.keystore
+local.properties
+twa/.gradle/
+twa/app/build/
+twa/build/
