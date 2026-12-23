@@ -1,4 +1,4 @@
-const CACHE = 'mono-chess-v2';
+const CACHE = 'mono-chess-v3';
 const ASSETS = [
   './',
   './index.html',
