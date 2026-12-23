@@ -67,20 +67,20 @@ jobs:
         run: gradle assembleRelease --no-daemon
 
       - name: Prepare release APK
-        run: cp twa/app/build/outputs/apk/release/app-release.apk Mono-Chess-v1.0.3.apk
+        run: cp twa/app/build/outputs/apk/release/app-release.apk Mono-Chess-v1.0.4.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: mono-chess-apk
-          path: Mono-Chess-v1.0.3.apk
+          path: Mono-Chess-v1.0.4.apk
           if-no-files-found: error
 
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release delete v1.0.3 --yes 2>/dev/null || true
-          gh release create v1.0.3 Mono-Chess-v1.0.3.apk \
-            --title "Mono Chess v1.0.3" \
-            --notes "Minimalist Home with Profile & Elo tier badge, glowing result history boards, top-corner Settings, + New Game (Stockfish Elo slider + Off Play modes), and offline Stockfish 19."
+          gh release delete v1.0.4 --yes 2>/dev/null || true
+          gh release create v1.0.4 Mono-Chess-v1.0.4.apk \
+            --title "Mono Chess v1.0.4" \
+            --notes "Smooth move/castling/UI animations, face-to-face rotated pieces in Off Play, and Custom Match board editor (Normal real piece limits & Full Custom unlimited mode)."
