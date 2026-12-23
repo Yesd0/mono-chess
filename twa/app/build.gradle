@@ -10,14 +10,8 @@ android {
         applicationId "io.github.yesd0.monochess"
         minSdk 21
         targetSdk 34
-        versionCode 1
-        versionName "1.0.0"
-
-        manifestPlaceholders = [
-            hostName: "yesd0.github.io",
-            defaultUrl: "https://yesd0.github.io/mono-chess/",
-            launcherName: "Mono Chess"
-        ]
+        versionCode 2
+        versionName "1.0.1"
     }
 
     signingConfigs {
@@ -48,5 +42,5 @@ android {
 }
 
 dependencies {
-    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+    implementation 'androidx.webkit:webkit:1.11.0'
 }
