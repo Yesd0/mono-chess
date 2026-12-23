@@ -1,8 +1,10 @@
-const CACHE = 'mono-chess-v1';
+const CACHE = 'mono-chess-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './engine/stockfish-19-lite-single.js',
+  './engine/stockfish-19-lite-single.wasm',
   './icons/icon.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',

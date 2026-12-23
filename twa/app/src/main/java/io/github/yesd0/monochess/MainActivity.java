@@ -53,7 +53,15 @@ public class MainActivity extends Activity {
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri url = request.getUrl();
                 if ("appassets.androidplatform.net".equals(url.getHost())) {
-                    return assetLoader.shouldInterceptRequest(url);
+                    WebResourceResponse res = assetLoader.shouldInterceptRequest(url);
+                    if (res != null && url.getPath() != null) {
+                        if (url.getPath().endsWith(".wasm")) {
+                            res.setMimeType("application/wasm");
+                        } else if (url.getPath().endsWith(".js")) {
+                            res.setMimeType("application/javascript");
+                        }
+                    }
+                    return res;
                 }
                 return null;
             }

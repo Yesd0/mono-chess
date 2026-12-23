@@ -7,6 +7,7 @@ on:
       - "index.html"
       - "manifest.webmanifest"
       - "sw.js"
+      - "engine/**"
       - "icons/**"
       - "twa/**"
       - ".github/workflows/build-apk.yml"
@@ -26,7 +27,7 @@ jobs:
         run: |
           mkdir -p twa/app/src/main/assets
           cp index.html manifest.webmanifest sw.js twa/app/src/main/assets/
-          cp -r icons twa/app/src/main/assets/
+          cp -r icons engine twa/app/src/main/assets/
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -66,20 +67,20 @@ jobs:
         run: gradle assembleRelease --no-daemon
 
       - name: Prepare release APK
-        run: cp twa/app/build/outputs/apk/release/app-release.apk Mono-Chess-v1.0.1.apk
+        run: cp twa/app/build/outputs/apk/release/app-release.apk Mono-Chess-v1.0.2.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: mono-chess-apk
-          path: Mono-Chess-v1.0.1.apk
+          path: Mono-Chess-v1.0.2.apk
           if-no-files-found: error
 
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release delete v1.0.1 --yes 2>/dev/null || true
-          gh release create v1.0.1 Mono-Chess-v1.0.1.apk \
-            --title "Mono Chess v1.0.1" \
-            --notes "Standalone fullscreen Android APK for Mono Chess (no browser UI, works offline with bundled assets)."
+          gh release delete v1.0.2 --yes 2>/dev/null || true
+          gh release create v1.0.2 Mono-Chess-v1.0.2.apk \
+            --title "Mono Chess v1.0.2" \
+            --notes "Standalone fullscreen Android APK with bundled Stockfish 19 WASM engine (100% offline play & move feedback, no browser UI)."

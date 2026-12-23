@@ -490,7 +490,7 @@ var Core = (function(){
 <script>
 (function(){
 "use strict";
-const SF_URL='https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js';
+const SF_URL='engine/stockfish-19-lite-single.js';
 const CATS={
   brilliant:{n:'Brilliant',s:'!!',c:'#0e9f92'},great:{n:'Great',s:'!',c:'#2f6fc0'},best:{n:'Best',s:'★',c:'#3c9a3f'},
   excellent:{n:'Excellent',s:'✓✓',c:'#72ad3c'},good:{n:'Good',s:'✓',c:'#5e8f7e'},
@@ -552,10 +552,9 @@ const engineReady=new Promise(resolve=>{
   let settled=false;
   const fail=()=>{if(settled)return;settled=true;try{sf&&sf.terminate();}catch(e){}sf=null;setEngineName('built-in backup (Stockfish did not load, so play and feedback are weaker)');resolve();};
   try{
-    const url=URL.createObjectURL(new Blob([`importScripts('${SF_URL}');`],{type:'application/javascript'}));
-    sf=new Worker(url);
+    sf=new Worker(SF_URL);
     sf.onerror=fail;
-    sf.onmessage=e=>{ if(String(e.data)==='uciok'&&!settled){settled=true;setEngineName('Stockfish 10, running in your browser');resolve();} };
+    sf.onmessage=e=>{ if(String(e.data).trim()==='uciok'&&!settled){settled=true;setEngineName('Stockfish 19 (offline)');resolve();} };
     sf.postMessage('uci');
     setTimeout(fail,15000);
   }catch(e){fail();}
